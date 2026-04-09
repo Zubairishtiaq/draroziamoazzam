@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Book Appointment | Dr. Arozia Moazzam - Fertility Consultation Booking</title>
+  <meta name="description" content="Book your 30-minute consultation with Dr. Arozia Moazzam at IMC Hospital Lahore. Select available time slots Monday to Saturday, 9 AM - 3 PM." />
+
+  <!-- Google Fonts: Playfair Display + Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&amp;family=Inter:opsz,wght@14..32,300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #FAF7F2;
+      color: #2C3E35;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    :root {
+      --blush: #E8B4BC;
+      --deep: #2C3E35;
+      --accent: #6B8E6B;
+      --cream: #F9F5F0;
+      --white: #FFFFFF;
+      --shadow-sm: 0 15px 40px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 25px 50px -12px rgba(44, 62, 53, 0.15);
+      --transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(45px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+    .fade-up.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      width: 100%;
+      background: rgba(44, 62, 53, 0.95);
+      backdrop-filter: blur(18px);
+      z-index: 1000;
+      transition: all 0.3s ease;
+      padding: 18px 0;
+    }
+    nav.scrolled {
+      background: rgba(44, 62, 53, 0.98);
+      padding: 12px 0;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 2rem;
+      color: white;
+      letter-spacing: -0.5px;
+      text-decoration: none;
+      font-weight: 800;
+    }
+    .logo span {
+      color: var(--blush);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.25s;
+      font-size: 1rem;
+    }
+    .nav-links a:hover {
+      color: var(--blush);
+    }
+    .nav-btn {
+      background: var(--blush);
+      color: #2C3E35;
+      padding: 12px 32px;
+      border-radius: 50px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    .nav-btn:hover {
+      background: #d69fa5;
+      transform: translateY(-3px);
+      color: white;
+    }
+    .mobile-menu-btn {
+      display: none;
+      font-size: 1.8rem;
+      color: white;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .booking-hero {
+      background: linear-gradient(135deg, #2C3E35 0%, #527a5a 100%);
+      color: white;
+      padding: 180px 0 80px;
+      text-align: center;
+    }
+    .booking-hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+    }
+    .booking-hero p {
+      font-size: 1.2rem;
+      max-width: 680px;
+      margin: 0 auto;
+      opacity: 0.92;
+    }
+
+    /* Booking Main Section */
+    .booking-section {
+      padding: 80px 0 100px;
+      background: var(--white);
+    }
+    .booking-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 50px;
+    }
+    .calendar-panel {
+      flex: 1.2;
+      background: var(--cream);
+      border-radius: 48px;
+      padding: 40px;
+      transition: var(--transition);
+    }
+    .calendar-panel:hover {
+      box-shadow: var(--shadow-md);
+    }
+    .form-panel {
+      flex: 1;
+      background: white;
+      border-radius: 48px;
+      padding: 40px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid #e2d9cf;
+      transition: var(--transition);
+    }
+    .form-panel:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Day Selector */
+    .day-selector {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 35px;
+    }
+    .day-btn {
+      background: white;
+      border: 2px solid #ddd6cc;
+      padding: 12px 24px;
+      border-radius: 60px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: inherit;
+    }
+    .day-btn:hover {
+      border-color: var(--blush);
+      background: #fff5f0;
+    }
+    .day-btn.active {
+      background: var(--blush);
+      border-color: var(--blush);
+      color: #2C3E35;
+    }
+
+    /* Time Slots Grid */
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 14px;
+      margin: 25px 0 20px;
+    }
+    .time-slot {
+      background: white;
+      border: 2px solid #e2d9cf;
+      border-radius: 60px;
+      padding: 12px 8px;
+      text-align: center;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
+      font-size: 0.9rem;
+    }
+    .time-slot:hover:not(.booked):not(.selected-slot) {
+      border-color: var(--accent);
+      background: #eaf4ea;
+      transform: translateY(-2px);
+    }
+    .time-slot.selected-slot {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+    .time-slot.booked {
+      background: #e2e0db;
+      border-color: #ccc6bc;
+      color: #8a8a8a;
+      cursor: not-allowed;
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+    .slot-info {
+      margin-top: 20px;
+      padding: 15px;
+      background: #f0ebe4;
+      border-radius: 28px;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    /* Form Styles */
+    .form-group {
+      margin-bottom: 22px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 14px 20px;
+      border: 1px solid #ddd6cc;
+      border-radius: 60px;
+      font-family: inherit;
+      background: #fefcf9;
+      transition: 0.2s;
+    }
+    textarea {
+      border-radius: 28px;
+      resize: vertical;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--blush);
+      box-shadow: 0 0 0 3px rgba(232,180,188,0.2);
+    }
+    .submit-btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 16px 30px;
+      border-radius: 60px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      width: 100%;
+      font-size: 1rem;
+    }
+    .submit-btn:hover:not(:disabled) {
+      background: #4f6e4f;
+      transform: translateY(-3px);
+    }
+    .submit-btn:disabled {
+      background: #bdb8b0;
+      cursor: not-allowed;
+    }
+    .selected-badge {
+      background: var(--cream);
+      border-radius: 28px;
+      padding: 12px 20px;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    /* Toast Message */
+    .toast-msg {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #2C3E35;
+      color: white;
+      padding: 14px 28px;
+      border-radius: 60px;
+      font-weight: 500;
+      z-index: 2000;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+    .toast-msg.show {
+      opacity: 1;
+    }
+
+    /* Footer */
+    footer {
+      background: #1f2a24;
+      color: #d0dbd0;
+      padding: 80px 0 40px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 50px;
+    }
+    .footer-grid h4 {
+      color: var(--blush);
+      margin-bottom: 20px;
+      font-size: 1.2rem;
+    }
+    .footer-grid a {
+      color: #cbdccb;
+      text-decoration: none;
+      display: inline-block;
+      margin: 6px 0;
+      transition: color 0.2s;
+    }
+    .footer-grid a:hover {
+      color: var(--blush);
+    }
+    .social-icons {
+      display: flex;
+      gap: 20px;
+      margin-top: 15px;
+    }
+    .social-icons a {
+      color: #d0dbd0;
+      font-size: 1.8rem;
+      transition: all 0.25s;
+    }
+    .social-icons a:hover {
+      color: var(--blush);
+      transform: translateY(-3px);
+    }
+    .copyright {
+      text-align: center;
+      margin-top: 70px;
+      padding-top: 25px;
+      border-top: 1px solid #3c5146;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 1000px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: block; }
+      .booking-hero h1 { font-size: 2.5rem; }
+      .booking-wrapper { flex-direction: column; }
+    }
+    @media (max-width: 680px) {
+      .container { padding: 0 20px; }
+      .slots-grid { grid-template-columns: repeat(auto-fill, minmax(85px, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav id="navbar">
+  <div class="container nav-container">
+    <a href="index.html" class="logo">Dr. Arozia <span>Moazzam</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="aboutus.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="testimonials.html">Stories</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <a href="bookappointment.html" class="nav-btn">Book Appointment</a>
+    <button class="mobile-menu-btn" id="menuToggle"><i class="fas fa-bars"></i></button>
+  </div>
+  <!-- mobile dropdown -->
+  <div id="mobileMenu" style="display: none; background: #2C3E35; padding: 20px 28px; flex-direction: column; gap: 16px;">
+    <a href="index.html" style="color:white; text-decoration:none;">Home</a>
+    <a href="aboutus.html" style="color:white; text-decoration:none;">About</a>
+    <a href="services.html" style="color:white; text-decoration:none;">Services</a>
+    <a href="testimonials.html" style="color:white; text-decoration:none;">Stories</a>
+    <a href="contact.html" style="color:white; text-decoration:none;">Contact</a>
+  </div>
+</nav>
+
+<section class="booking-hero" id="book">
+  <div class="container">
+    <h1 class="fade-up">Book Your 30-Minute Consultation</h1>
+    <p class="fade-up">Select a date and time slot (Monday – Saturday, 9:00 AM – 3:00 PM). Fill in your details to confirm.</p>
+  </div>
+</section>
+
+<section class="booking-section">
+  <div class="container booking-wrapper">
+    <!-- Left Panel: Calendar & Slots -->
+    <div class="calendar-panel fade-up">
+      <h2 style="margin-bottom: 25px;">📅 Select Day & Time</h2>
+      
+      <div class="day-selector" id="daySelector">
+        <!-- Days will be injected via JS -->
+      </div>
+      
+      <div id="slotsContainer">
+        <div class="slots-grid" id="slotsGrid"></div>
+      </div>
+      
+      <div class="slot-info" id="slotInfoMsg">
+        <i class="fas fa-clock"></i> 30 min slots | 9:00 AM to 3:00 PM
+      </div>
+    </div>
+
+    <!-- Right Panel: Patient Information -->
+    <div class="form-panel fade-up">
+      <h2 style="margin-bottom: 20px;">📋 Your Information</h2>
+      <div id="selectedSlotDisplay" class="selected-badge">
+        ⏳ No slot selected yet
+      </div>
+      
+      <form id="appointmentForm">
+        <div class="form-group">
+          <input type="text" id="fullName" placeholder="Full Name *" required>
+        </div>
+        <div class="form-group">
+          <input type="email" id="email" placeholder="Email Address *" required>
+        </div>
+        <div class="form-group">
+          <input type="tel" id="phone" placeholder="Phone Number (WhatsApp) *" required>
+        </div>
+        <div class="form-group">
+          <textarea id="notes" rows="3" placeholder="Any specific concerns or previous treatment history? (optional)"></textarea>
+        </div>
+        <button type="submit" class="submit-btn" id="submitBtn" disabled>Confirm Appointment</button>
+        <p style="font-size: 0.75rem; margin-top: 16px; text-align: center;">✅ Free cancellation up to 24 hours before</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<!-- Footer with Social Icons -->
+<footer id="contact">
+  <div class="container footer-grid">
+    <div><h4>Dr. Arozia Moazzam</h4><p>Reproductive Endocrinologist & Infertility Specialist</p><p>MBBS, Ph.D, MCE (Clinical Embryology)</p></div>
+    <div><h4>Quick Links</h4><a href="aboutus.html">About Dr. Arozia</a><br><a href="services.html">Our Services</a><br><a href="testimonials.html">Patient Stories</a></div>
+    <div><h4>Contact Information</h4><p>📍 Integrated Medical Care (IMC) Hospital, DHA, Lahore</p><p>📞 <a href="tel:03171777509" style="color:var(--blush);">0317-1777509</a></p><p>⏰ Mon – Sat: 10:00 AM – 2:00 PM</p></div>
+    <div><h4>Connect With Us</h4>
+      <div class="social-icons">
+        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Dr. Arozia Moazzam — All Rights Reserved | Reproductive Medicine Specialist Lahore</div>
+</footer>
+
+<div id="toastMsg" class="toast-msg">✅ Appointment confirmed!</div>
+
+<script>
+  // ---------- CONFIGURATION ----------
+  // Days: Monday to Saturday (index 1-6)
+  const weekDays = [
+    { name: "Monday", date: "2026-04-14" },
+    { name: "Tuesday", date: "2026-04-15" },
+    { name: "Wednesday", date: "2026-04-16" },
+    { name: "Thursday", date: "2026-04-17" },
+    { name: "Friday", date: "2026-04-18" },
+    { name: "Saturday", date: "2026-04-19" }
+  ];
+  
+  // Time slots: 9:00 AM to 3:00 PM (30 min intervals)
+  const allTimeSlots = [];
+  for (let hour = 9; hour < 15; hour++) {
+    const ampm = hour < 12 ? "AM" : "PM";
+    const displayHour = hour > 12 ? hour - 12 : hour;
+    allTimeSlots.push(`${displayHour}:00 ${ampm}`);
+    allTimeSlots.push(`${displayHour}:30 ${ampm}`);
+  }
+  // Remove 3:30 PM because we stop at 3:00 PM exactly (last slot 2:30 PM)
+  // Actually 14:30 is 2:30 PM, so we keep all slots until 2:30 PM
+  // current logic generates up to 2:30 PM correctly (hour 9,10,11,12,13,14 -> 2:30 PM)
+  
+  // BOOKED SLOTS STORAGE (simulated database using localStorage)
+  let bookedSlots = {}; // Format: { "2026-04-14_9:00 AM": true }
+  
+  function loadBookedSlots() {
+    const stored = localStorage.getItem("dr_arozia_booked_slots");
+    if (stored) {
+      bookedSlots = JSON.parse(stored);
+    } else {
+      // Pre-book some demo slots to show functionality
+      bookedSlots = {
+        "2026-04-14_9:00 AM": true,
+        "2026-04-14_10:30 AM": true,
+        "2026-04-15_11:00 AM": true,
+        "2026-04-16_2:00 PM": true
+      };
+      localStorage.setItem("dr_arozia_booked_slots", JSON.stringify(bookedSlots));
+    }
+  }
+  
+  function saveBookedSlots() {
+    localStorage.setItem("dr_arozia_booked_slots", JSON.stringify(bookedSlots));
+  }
+  
+  // State
+  let selectedDay = null;        // e.g., "2026-04-14"
+  let selectedSlot = null;       // e.g., "9:00 AM"
+  let selectedDayName = "";
+  
+  // DOM Elements
+  const daySelectorDiv = document.getElementById("daySelector");
+  const slotsGrid = document.getElementById("slotsGrid");
+  const selectedSlotDisplay = document.getElementById("selectedSlotDisplay");
+  const submitBtn = document.getElementById("submitBtn");
+  const fullNameInput = document.getElementById("fullName");
+  const emailInput = document.getElementById("email");
+  const phoneInput = document.getElementById("phone");
+  const notesInput = document.getElementById("notes");
+  const toastMsgDiv = document.getElementById("toastMsg");
+  
+  function showToast(message, isError = false) {
+    toastMsgDiv.textContent = message;
+    toastMsgDiv.style.background = isError ? "#b85c5c" : "#2C3E35";
+    toastMsgDiv.classList.add("show");
+    setTimeout(() => toastMsgDiv.classList.remove("show"), 3000);
+  }
+  
+  // Render day buttons
+  function renderDays() {
+    daySelectorDiv.innerHTML = "";
+    weekDays.forEach(day => {
+      const btn = document.createElement("button");
+      btn.className = "day-btn";
+      if (selectedDay === day.date) btn.classList.add("active");
+      btn.textContent = `${day.name} (${day.date.slice(5)})`;
+      btn.addEventListener("click", () => {
+        selectedDay = day.date;
+        selectedDayName = day.name;
+        selectedSlot = null;
+        updateSelectedDisplay();
+        renderSlots();
+        renderDays(); // re-render to update active state
+        enableSubmitIfReady();
+      });
+      daySelectorDiv.appendChild(btn);
+    });
+  }
+  
+  // Check if a slot is booked
+  function isSlotBooked(day, slot) {
+    const key = `${day}_${slot}`;
+    return bookedSlots[key] === true;
+  }
+  
+  // Render time slots for selected day
+  function renderSlots() {
+    if (!selectedDay) {
+      slotsGrid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px;">Please select a day first</div>`;
+      return;
+    }
+    
+    slotsGrid.innerHTML = "";
+    allTimeSlots.forEach(slot => {
+      const booked = isSlotBooked(selectedDay, slot);
+      const slotDiv = document.createElement("div");
+      slotDiv.className = "time-slot";
+      if (booked) slotDiv.classList.add("booked");
+      if (selectedSlot === slot && !booked) slotDiv.classList.add("selected-slot");
+      slotDiv.textContent = slot;
+      
+      if (!booked) {
+        slotDiv.addEventListener("click", () => {
+          if (selectedSlot === slot) {
+            selectedSlot = null;
+          } else {
+            selectedSlot = slot;
+          }
+          renderSlots();
+          updateSelectedDisplay();
+          enableSubmitIfReady();
+        });
+      }
+      slotsGrid.appendChild(slotDiv);
+    });
+  }
+  
+  function updateSelectedDisplay() {
+    if (selectedDay && selectedSlot) {
+      selectedSlotDisplay.innerHTML = `<i class="fas fa-check-circle" style="color:var(--accent);"></i> Selected: ${selectedDayName} (${selectedDay.slice(5)}) at ${selectedSlot} <br><span style="font-size:0.8rem;">30 min consultation</span>`;
+    } else if (selectedDay && !selectedSlot) {
+      selectedSlotDisplay.innerHTML = `📅 ${selectedDayName} (${selectedDay.slice(5)}) — Please select a time slot`;
+    } else {
+      selectedSlotDisplay.innerHTML = `⏳ No slot selected yet. Choose a day and time.`;
+    }
+  }
+  
+  function enableSubmitIfReady() {
+    const nameValid = fullNameInput.value.trim() !== "";
+    const emailValid = emailInput.value.trim() !== "" && emailInput.value.includes("@");
+    const phoneValid = phoneInput.value.trim() !== "";
+    const slotValid = selectedDay !== null && selectedSlot !== null && !isSlotBooked(selectedDay, selectedSlot);
+    
+    if (nameValid && emailValid && phoneValid && slotValid) {
+      submitBtn.disabled = false;
+    } else {
+      submitBtn.disabled = true;
+    }
+  }
+  
+  // Book the slot (prevent double booking)
+  function bookCurrentSlot() {
+    if (!selectedDay || !selectedSlot) {
+      showToast("Please select a day and time slot first.", true);
+      return false;
+    }
+    const key = `${selectedDay}_${selectedSlot}`;
+    if (bookedSlots[key]) {
+      showToast("Sorry, this slot was just taken. Please choose another.", true);
+      renderSlots();
+      selectedSlot = null;
+      updateSelectedDisplay();
+      enableSubmitIfReady();
+      return false;
+    }
+    // Mark as booked
+    bookedSlots[key] = true;
+    saveBookedSlots();
+    return true;
+  }
+  
+  // Handle form submission
+  const appointmentForm = document.getElementById("appointmentForm");
+  appointmentForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    
+    // Validate fields again
+    const name = fullNameInput.value.trim();
+    const email = emailInput.value.trim();
+    const phone = phoneInput.value.trim();
+    if (!name || !email || !phone) {
+      showToast("Please fill all required fields.", true);
+      return;
+    }
+    if (!selectedDay || !selectedSlot) {
+      showToast("Please select a valid appointment slot.", true);
+      return;
+    }
+    if (isSlotBooked(selectedDay, selectedSlot)) {
+      showToast("This slot is no longer available. Please select another.", true);
+      renderSlots();
+      selectedSlot = null;
+      updateSelectedDisplay();
+      enableSubmitIfReady();
+      return;
+    }
+    
+    // Attempt to book the slot
+    const success = bookCurrentSlot();
+    if (!success) return;
+    
+    // Collect appointment data for record (simulate email/SMS)
+    const appointmentRecord = {
+      patientName: name,
+      email: email,
+      phone: phone,
+      notes: notesInput.value,
+      date: selectedDay,
+      time: selectedSlot,
+      dayName: selectedDayName,
+      bookedAt: new Date().toISOString()
+    };
+    console.log("Appointment confirmed:", appointmentRecord);
+    
+    // Store in localStorage for demo "my appointments" (optional)
+    let allAppointments = JSON.parse(localStorage.getItem("dr_arozia_appointments") || "[]");
+    allAppointments.push(appointmentRecord);
+    localStorage.setItem("dr_arozia_appointments", JSON.stringify(allAppointments));
+    
+    // Show success message
+    showToast(`✅ Appointment confirmed for ${selectedDayName} ${selectedDay.slice(5)} at ${selectedSlot}. Details sent to ${email}.`);
+    
+    // Reset form and selection (except keep the booked slot visually)
+    fullNameInput.value = "";
+    emailInput.value = "";
+    phoneInput.value = "";
+    notesInput.value = "";
+    selectedSlot = null;
+    updateSelectedDisplay();
+    enableSubmitIfReady();
+    renderSlots(); // re-render to show newly booked slot as disabled
+  });
+  
+  // Attach input listeners for real-time validation
+  [fullNameInput, emailInput, phoneInput].forEach(input => {
+    input.addEventListener("input", () => enableSubmitIfReady());
+  });
+  
+  // Initialize
+  loadBookedSlots();
+  selectedDay = weekDays[0].date;   // default Monday
+  selectedDayName = weekDays[0].name;
+  renderDays();
+  renderSlots();
+  updateSelectedDisplay();
+  enableSubmitIfReady();
+  
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (window.scrollY > 50) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  });
+  
+  // Mobile menu
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuToggle?.addEventListener('click', () => {
+    if (mobileMenu.style.display === 'none' || !mobileMenu.style.display) mobileMenu.style.display = 'flex';
+    else mobileMenu.style.display = 'none';
+  });
+  document.querySelectorAll('#mobileMenu a').forEach(link => {
+    link.addEventListener('click', () => mobileMenu.style.display = 'none');
+  });
+  
+  // Scroll reveal
+  const fadeElements = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('revealed'); });
+  }, { threshold: 0.15 });
+  fadeElements.forEach(el => observer.observe(el));
+  
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if (targetId !== "#" && targetId !== "") {
+        const targetEl = document.querySelector(targetId);
+        if (targetEl) { e.preventDefault(); targetEl.scrollIntoView({ behavior: 'smooth' }); }
+      }
+    });
+  });
+</script>
+</body>
+</html>

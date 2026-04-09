@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>About Dr. Arozia Moazzam | Reproductive Endocrinologist & Fertility Expert Lahore</title>
+  <meta name="description" content="Meet Dr. Arozia Moazzam — internationally trained Reproductive Endocrinologist with 27+ years of experience. Learn about her journey, credentials, and compassionate approach at IMC Hospital Lahore." />
+
+  <!-- Google Fonts: Playfair Display + Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&amp;family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #FAF7F2;
+      color: #2C3E35;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Color Scheme Variables */
+    :root {
+      --sage: #A8B5A2;
+      --blush: #E8B4BC;
+      --cream: #F9F5F0;
+      --deep: #2C3E35;
+      --accent: #6B8E6B;
+      --light-bg: #FAF7F2;
+      --white: #FFFFFF;
+      --shadow-sm: 0 15px 40px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 25px 50px -12px rgba(44, 62, 53, 0.15);
+      --transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    /* Scroll Reveal Animation */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(45px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+    .fade-up.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Navbar (consistent with main page) */
+    nav {
+      position: fixed;
+      width: 100%;
+      background: rgba(44, 62, 53, 0.95);
+      backdrop-filter: blur(18px);
+      z-index: 1000;
+      transition: all 0.3s ease;
+      padding: 18px 0;
+    }
+    nav.scrolled {
+      background: rgba(44, 62, 53, 0.98);
+      padding: 12px 0;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 2rem;
+      color: white;
+      letter-spacing: -0.5px;
+      text-decoration: none;
+      font-weight: 800;
+    }
+    .logo span {
+      color: var(--blush);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.25s;
+      font-size: 1rem;
+    }
+    .nav-links a:hover {
+      color: var(--blush);
+    }
+    .nav-btn {
+      background: var(--blush);
+      color: #2C3E35;
+      padding: 12px 32px;
+      border-radius: 50px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: var(--transition);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    .nav-btn:hover {
+      background: #d69fa5;
+      transform: translateY(-3px);
+      color: white;
+    }
+    .mobile-menu-btn {
+      display: none;
+      font-size: 1.8rem;
+      color: white;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Hero Section (About Page Intro) */
+    .about-hero {
+      background: linear-gradient(135deg, #2C3E35 0%, #446653 100%);
+      color: white;
+      padding: 180px 0 100px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-hero::before {
+      content: '';
+      position: absolute;
+      top: -30%;
+      right: -10%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(232,180,188,0.2) 0%, rgba(0,0,0,0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .about-hero h1 {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      letter-spacing: -1px;
+    }
+    .about-hero p {
+      font-size: 1.2rem;
+      max-width: 680px;
+      margin: 0 auto;
+      opacity: 0.9;
+    }
+
+    /* Doctor Profile Section (main about) */
+    .doctor-profile {
+      padding: 100px 0;
+      background: var(--white);
+    }
+    .profile-grid {
+      display: flex;
+      gap: 70px;
+      align-items: center;
+    }
+    .profile-image {
+      flex: 1;
+      border-radius: 38px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.5s ease, box-shadow 0.4s;
+    }
+    .profile-image:hover {
+      transform: scale(1.02);
+      box-shadow: 0 40px 70px -20px rgba(44,62,53,0.3);
+    }
+    .profile-image img {
+      width: 100%;
+      display: block;
+      transition: transform 0.7s;
+    }
+    .profile-image:hover img {
+      transform: scale(1.04);
+    }
+    .profile-info {
+      flex: 1;
+    }
+    .profile-info h2 {
+      font-size: 3rem;
+      color: var(--deep);
+      margin-bottom: 12px;
+    }
+    .credentials-badge {
+      display: inline-block;
+      background: var(--cream);
+      padding: 8px 20px;
+      border-radius: 60px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 25px;
+      font-size: 0.9rem;
+    }
+    .profile-info p {
+      margin-bottom: 20px;
+      color: #3e5548;
+    }
+    .signature-line {
+      width: 80px;
+      height: 4px;
+      background: var(--blush);
+      margin: 25px 0 20px;
+    }
+
+    /* Stats / Highlights Cards */
+    .highlights-section {
+      background: var(--cream);
+      padding: 90px 0;
+    }
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 40px;
+    }
+    .highlight-card {
+      background: white;
+      padding: 40px 25px;
+      border-radius: 32px;
+      text-align: center;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+    .highlight-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 35px 55px -18px rgba(168, 181, 162, 0.5);
+    }
+    .highlight-card i {
+      font-size: 3rem;
+      color: var(--blush);
+      margin-bottom: 20px;
+    }
+    .highlight-card h3 {
+      font-size: 1.7rem;
+      margin-bottom: 12px;
+    }
+
+    /* Journey & Philosophy Section */
+    .journey-section {
+      padding: 100px 0;
+      background: white;
+    }
+    .journey-inner {
+      display: flex;
+      gap: 60px;
+      align-items: flex-start;
+    }
+    .journey-text {
+      flex: 1.5;
+    }
+    .journey-text h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: var(--deep);
+    }
+    .journey-text p {
+      margin-bottom: 20px;
+    }
+    .philosophy-box {
+      flex: 1;
+      background: var(--cream);
+      padding: 40px 35px;
+      border-radius: 36px;
+      transition: all 0.3s;
+      border: 1px solid rgba(168,181,162,0.3);
+    }
+    .philosophy-box:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-md);
+    }
+    .philosophy-box i {
+      font-size: 2.8rem;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+    .philosophy-box h4 {
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+    }
+
+    /* Training & Education Timeline */
+    .education-section {
+      background: var(--light-bg);
+      padding: 100px 0;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2.9rem;
+      margin-bottom: 70px;
+      color: var(--deep);
+    }
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+    }
+    .edu-card {
+      background: white;
+      border-radius: 28px;
+      padding: 35px 30px;
+      transition: all 0.35s;
+      box-shadow: var(--shadow-sm);
+      border-bottom: 4px solid transparent;
+    }
+    .edu-card:hover {
+      transform: translateY(-10px);
+      border-bottom-color: var(--blush);
+      box-shadow: 0 30px 50px -15px rgba(0,0,0,0.12);
+    }
+    .edu-card i {
+      font-size: 2.8rem;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+    .edu-card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+    }
+
+    /* CTA Section */
+    .cta-about {
+      background: linear-gradient(115deg, var(--deep), #3f5a4a);
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+    }
+    .cta-about h2 {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+    }
+    .btn-cta {
+      background: var(--blush);
+      color: #2C3E35;
+      padding: 16px 48px;
+      border-radius: 60px;
+      font-weight: 700;
+      display: inline-block;
+      text-decoration: none;
+      margin-top: 30px;
+      transition: var(--transition);
+    }
+    .btn-cta:hover {
+      background: #dca2a8;
+      transform: translateY(-4px);
+      color: white;
+    }
+
+    /* Footer */
+    footer {
+      background: #1f2a24;
+      color: #d0dbd0;
+      padding: 80px 0 40px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 50px;
+    }
+    .footer-grid h4 {
+      color: var(--blush);
+      margin-bottom: 20px;
+      font-size: 1.2rem;
+    }
+    .footer-grid a {
+      color: #cbdccb;
+      text-decoration: none;
+      display: inline-block;
+      margin: 6px 0;
+      transition: color 0.2s;
+    }
+    .footer-grid a:hover {
+      color: var(--blush);
+    }
+    .social-icons {
+      display: flex;
+      gap: 20px;
+      margin-top: 15px;
+    }
+    .social-icons a {
+      color: #d0dbd0;
+      font-size: 1.8rem;
+      transition: all 0.25s;
+    }
+    .social-icons a:hover {
+      color: var(--blush);
+      transform: translateY(-3px);
+    }
+    .copyright {
+      text-align: center;
+      margin-top: 70px;
+      padding-top: 25px;
+      border-top: 1px solid #3c5146;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 1000px) {
+      .profile-grid, .journey-inner {
+        flex-direction: column;
+      }
+      .nav-links {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: block;
+      }
+      .about-hero h1 {
+        font-size: 3rem;
+      }
+      .profile-info h2 {
+        font-size: 2.5rem;
+      }
+    }
+    @media (max-width: 680px) {
+      .container {
+        padding: 0 20px;
+      }
+      .about-hero {
+        padding: 150px 0 70px;
+      }
+      .section-title {
+        font-size: 2.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav id="navbar">
+  <div class="container nav-container">
+    <a href="index.html" class="logo">Dr. Arozia <span>Moazzam</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="aboutus.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="testimonials.html">Stories</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <a href="bookappointment.html" class="nav-btn">Book Appointment</a>
+    <button class="mobile-menu-btn" id="menuToggle"><i class="fas fa-bars"></i></button>
+  </div>
+  <!-- mobile dropdown -->
+  <div id="mobileMenu" style="display: none; background: #2C3E35; padding: 20px 28px; flex-direction: column; gap: 16px;">
+    <a href="index.html" style="color:white; text-decoration:none;">Home</a>
+    <a href="aboutus.html" style="color:white; text-decoration:none;">About</a>
+    <a href="services.html" style="color:white; text-decoration:none;">Services</a>
+    <a href="testimonials.html" style="color:white; text-decoration:none;">Stories</a>
+    <a href="contact.html" style="color:white; text-decoration:none;">Contact</a>
+  </div>
+</nav>
+
+<!-- About Hero Section -->
+<section class="about-hero" id="about">
+  <div class="container">
+    <h1 class="fade-up">A Legacy of Compassion & Excellence</h1>
+    <p class="fade-up">Dedicated to empowering families with world-class reproductive medicine and personalized fertility care.</p>
+  </div>
+</section>
+
+<!-- Doctor Profile Main -->
+<section class="doctor-profile">
+  <div class="container profile-grid">
+    <div class="profile-image fade-up">
+      <img src="aboutusimg.jfif" alt="Dr. Arozia Moazzam - Reproductive Endocrinologist">
+    </div>
+    <div class="profile-info fade-up">
+      <span class="credentials-badge"><i class="fas fa-graduation-cap"></i> International Fellow & Educator</span>
+      <h2>Dr. Arozia Moazzam</h2>
+      <div class="signature-line"></div>
+      <p><strong>MBBS, Ph.D (Reproductive Endocrinology & Infertility), MCE (Clinical Embryology)</strong></p>
+      <p>With over 27 years of dedicated service, Dr. Arozia Moazzam stands as one of Pakistan's most trusted reproductive endocrinologists. Her journey began with a vision to bring world-class fertility treatments to Lahore — a vision now realized at Integrated Medical Care (IMC) Hospital.</p>
+      <p>Dr. Arozia completed advanced fellowships at <strong>Massachusetts General Hospital / Harvard Medical School</strong>, <strong>Cleveland Clinic</strong>, and <strong>Monash University, Australia</strong>. She also holds specialized training in Oncofertility from the University of Pittsburgh, making her one of the few specialists in the region offering fertility preservation for cancer patients.</p>
+      <p>Her philosophy merges cutting-edge reproductive technology with heartfelt empathy — ensuring every patient receives not only medical excellence but also emotional support throughout their fertility journey.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Highlights / Stats Cards -->
+<section class="highlights-section">
+  <div class="container">
+    <div class="highlights-grid">
+      <div class="highlight-card fade-up">
+        <i class="fas fa-smile"></i>
+        <h3>27+ Years</h3>
+        <p>Of clinical excellence and patient-centered care</p>
+      </div>
+      <div class="highlight-card fade-up">
+        <i class="fas fa-globe-asia"></i>
+        <h3>Global Expertise</h3>
+        <p>Trained at Harvard, Cleveland Clinic & Monash</p>
+      </div>
+      <div class="highlight-card fade-up">
+        <i class="fas fa-hand-holding-heart"></i>
+        <h3>5000+ Families</h3>
+        <p>Successfully guided to parenthood</p>
+      </div>
+      <div class="highlight-card fade-up">
+        <i class="fas fa-microscope"></i>
+        <h3>Cutting-edge ART</h3>
+        <p>IVF, ICSI, PGT & Oncofertility specialist</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Journey & Philosophy Section -->
+<section class="journey-section">
+  <div class="container journey-inner">
+    <div class="journey-text fade-up">
+      <h3>My Medical Journey & Vision</h3>
+      <p>From early training in reproductive medicine to leading one of Lahore's most advanced fertility units, Dr. Arozia's path has been driven by a singular mission: to provide equitable access to high-quality fertility care. Her time at Harvard and Cleveland Clinic refined her skills in complex infertility cases, recurrent implantation failure, and advanced embryology techniques.</p>
+      <p>Beyond clinical practice, she actively contributes to research in male subfertility and oncofertility, presenting at international conferences. She believes in breaking the stigma around infertility and empowering couples with knowledge and hope.</p>
+      <p>At IMC Hospital, she leads a multidisciplinary team offering IVF, ICSI, IUI, fertility preservation, and genetic testing — all under one roof with compassion at the forefront.</p>
+    </div>
+    <div class="philosophy-box fade-up">
+      <i class="fas fa-feather-alt"></i>
+      <h4>My Philosophy</h4>
+      <p>"Every family's journey is unique. My approach blends evidence-based reproductive science with genuine empathy — because healing starts with trust. I treat every patient as I would my own family, with respect, transparency, and unwavering dedication."</p>
+      <p style="margin-top: 20px;">— Dr. Arozia Moazzam</p>
+    </div>
+  </div>
+</section>
+
+<!-- Education & Training -->
+<section class="education-section">
+  <div class="container">
+    <h2 class="section-title fade-up">Education & Prestigious Training</h2>
+    <div class="edu-grid">
+      <div class="edu-card fade-up">
+        <i class="fas fa-university"></i>
+        <h3>Harvard Medical School</h3>
+        <p>Fellowship in Reproductive Endocrinology & Infertility — Massachusetts General Hospital</p>
+      </div>
+      <div class="edu-card fade-up">
+        <i class="fas fa-hospital-user"></i>
+        <h3>Cleveland Clinic</h3>
+        <p>Advanced Clinical Fellowship — Reproductive Medicine & Surgery</p>
+      </div>
+      <div class="edu-card fade-up">
+        <i class="fas fa-seedling"></i>
+        <h3>Monash University</h3>
+        <p>Specialized Training in Clinical Embryology & ART Technologies</p>
+      </div>
+      <div class="edu-card fade-up">
+        <i class="fas fa-shield-alt"></i>
+        <h3>University of Pittsburgh</h3>
+        <p>Oncofertility Certificate — Fertility Preservation for Cancer Patients</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Awards & Memberships (optional subtle) -->
+<section style="background: white; padding: 60px 0;">
+  <div class="container">
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 35px; text-align: center;">
+      <div class="fade-up" style="background: var(--cream); padding: 20px 35px; border-radius: 60px;"><i class="fas fa-trophy" style="color: var(--accent); margin-right: 12px;"></i> ASRM Member</div>
+      <div class="fade-up" style="background: var(--cream); padding: 20px 35px; border-radius: 60px;"><i class="fas fa-trophy" style="color: var(--accent); margin-right: 12px;"></i> ESHRE Certified</div>
+      <div class="fade-up" style="background: var(--cream); padding: 20px 35px; border-radius: 60px;"><i class="fas fa-trophy" style="color: var(--accent); margin-right: 12px;"></i> Best Fertility Specialist Lahore Award</div>
+    </div>
+  </div>
+</section>
+
+<!-- Call to Action -->
+<section class="cta-about" id="book">
+  <div class="container">
+    <h2 class="fade-up">Begin your journey with expert guidance</h2>
+    <p class="fade-up" style="font-size: 1.2rem; max-width: 680px; margin: 20px auto;">Let Dr. Arozia Moazzam help you navigate the path to parenthood with personalized care and advanced reproductive solutions.</p>
+    <a href="#" class="btn-cta fade-up">Book a Consultation →</a>
+  </div>
+</section>
+
+<!-- Footer with Social Icons -->
+<footer id="contact">
+  <div class="container footer-grid">
+    <div><h4>Dr. Arozia Moazzam</h4><p>Reproductive Endocrinologist & Infertility Specialist</p><p>MBBS, Ph.D, MCE (Clinical Embryology)</p></div>
+    <div><h4>Quick Links</h4><a href="aboutus.html">About Dr. Arozia</a><br><a href="services.html">Our Services</a><br><a href="testimonials.html">Patient Stories</a></div>
+    <div><h4>Contact Information</h4><p>📍 Integrated Medical Care (IMC) Hospital, DHA, Lahore</p><p>📞 <a href="tel:03171777509" style="color:var(--blush);">0317-1777509</a></p><p>⏰ Mon – Sat: 10:00 AM – 2:00 PM</p></div>
+    <div><h4>Connect With Us</h4>
+      <div class="social-icons">
+        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Dr. Arozia Moazzam — All Rights Reserved | Reproductive Medicine Specialist Lahore</div>
+</footer>
+
+<script>
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (window.scrollY > 50) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  });
+
+  // Mobile menu toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuToggle?.addEventListener('click', () => {
+    if (mobileMenu.style.display === 'none' || !mobileMenu.style.display) mobileMenu.style.display = 'flex';
+    else mobileMenu.style.display = 'none';
+  });
+  document.querySelectorAll('#mobileMenu a').forEach(link => {
+    link.addEventListener('click', () => mobileMenu.style.display = 'none');
+  });
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if (targetId !== "#" && targetId !== "") {
+        const targetEl = document.querySelector(targetId);
+        if (targetEl) { e.preventDefault(); targetEl.scrollIntoView({ behavior: 'smooth' }); }
+      }
+    });
+  });
+
+  // Scroll reveal observer
+  const fadeElements = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('revealed'); });
+  }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+  fadeElements.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

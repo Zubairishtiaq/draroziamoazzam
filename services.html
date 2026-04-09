@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Services | Dr. Arozia Moazzam - Advanced Fertility & Reproductive Care Lahore</title>
+  <meta name="description" content="Explore Dr. Arozia Moazzam's comprehensive fertility services: IVF, ICSI, Male Infertility, Oncofertility, Cryopreservation, PGT, and more. World-class reproductive medicine at IMC Hospital Lahore." />
+
+  <!-- Google Fonts: Playfair Display + Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&amp;family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #FAF7F2;
+      color: #2C3E35;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Color Scheme Variables */
+    :root {
+      --sage: #A8B5A2;
+      --blush: #E8B4BC;
+      --cream: #F9F5F0;
+      --deep: #2C3E35;
+      --accent: #6B8E6B;
+      --light-bg: #FAF7F2;
+      --white: #FFFFFF;
+      --shadow-sm: 0 15px 40px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 25px 50px -12px rgba(44, 62, 53, 0.15);
+      --transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    /* Scroll Reveal Animation */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(45px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+    .fade-up.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      width: 100%;
+      background: rgba(44, 62, 53, 0.95);
+      backdrop-filter: blur(18px);
+      z-index: 1000;
+      transition: all 0.3s ease;
+      padding: 18px 0;
+    }
+    nav.scrolled {
+      background: rgba(44, 62, 53, 0.98);
+      padding: 12px 0;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 2rem;
+      color: white;
+      letter-spacing: -0.5px;
+      text-decoration: none;
+      font-weight: 800;
+    }
+    .logo span {
+      color: var(--blush);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.25s;
+      font-size: 1rem;
+    }
+    .nav-links a:hover {
+      color: var(--blush);
+    }
+    .nav-btn {
+      background: var(--blush);
+      color: #2C3E35;
+      padding: 12px 32px;
+      border-radius: 50px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: var(--transition);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    .nav-btn:hover {
+      background: #d69fa5;
+      transform: translateY(-3px);
+      color: white;
+    }
+    .mobile-menu-btn {
+      display: none;
+      font-size: 1.8rem;
+      color: white;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Services Hero Section */
+    .services-hero {
+      background: linear-gradient(125deg, #2C3E35 0%, #527a5a 100%);
+      color: white;
+      padding: 180px 0 100px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .services-hero::after {
+      content: '';
+      position: absolute;
+      bottom: -40px;
+      left: -20px;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(232,180,188,0.15) 0%, rgba(0,0,0,0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .services-hero h1 {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      letter-spacing: -1px;
+    }
+    .services-hero p {
+      font-size: 1.2rem;
+      max-width: 680px;
+      margin: 0 auto;
+      opacity: 0.92;
+    }
+
+    /* Main Services Grid (Detailed Cards) */
+    .services-main {
+      padding: 100px 0;
+      background: var(--white);
+    }
+    .section-intro {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 70px;
+      color: #4a5b52;
+    }
+    .services-detailed-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 45px;
+    }
+    .service-detailed-card {
+      background: var(--cream);
+      border-radius: 36px;
+      padding: 45px 32px;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(168,181,162,0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    .service-detailed-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: var(--blush);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .service-detailed-card:hover::before {
+      transform: scaleX(1);
+    }
+    .service-detailed-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 35px 60px -20px rgba(44, 62, 53, 0.25);
+      border-color: var(--blush);
+    }
+    .service-icon-large {
+      width: 80px;
+      height: 80px;
+      background: white;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 28px;
+      transition: var(--transition);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    }
+    .service-detailed-card:hover .service-icon-large {
+      background: var(--blush);
+      color: white;
+      transform: rotate(5deg) scale(1.02);
+    }
+    .service-icon-large i {
+      font-size: 2.8rem;
+      color: var(--accent);
+      transition: var(--transition);
+    }
+    .service-detailed-card:hover .service-icon-large i {
+      color: white;
+    }
+    .service-detailed-card h3 {
+      font-size: 1.9rem;
+      margin-bottom: 18px;
+      color: var(--deep);
+    }
+    .service-detailed-card p {
+      margin-bottom: 20px;
+      color: #3e5548;
+    }
+    .service-features {
+      list-style: none;
+      margin-top: 20px;
+    }
+    .service-features li {
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.95rem;
+    }
+    .service-features li i {
+      color: var(--accent);
+      font-size: 1rem;
+    }
+
+    /* Specialized Sub-Services Section */
+    .specialized-section {
+      background: var(--cream);
+      padding: 100px 0;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2.9rem;
+      margin-bottom: 70px;
+      color: var(--deep);
+    }
+    .special-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 35px;
+    }
+    .special-card {
+      background: white;
+      padding: 40px 25px;
+      border-radius: 32px;
+      text-align: center;
+      transition: all 0.35s;
+      box-shadow: var(--shadow-sm);
+    }
+    .special-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-md);
+    }
+    .special-card i {
+      font-size: 2.8rem;
+      color: var(--blush);
+      margin-bottom: 20px;
+    }
+    .special-card h4 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+
+    /* Technology & Lab Section */
+    .tech-section {
+      background: white;
+      padding: 100px 0;
+    }
+    .tech-flex {
+      display: flex;
+      gap: 60px;
+      align-items: center;
+    }
+    .tech-content {
+      flex: 1;
+    }
+    .tech-content h3 {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+    }
+    .tech-badge {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 30px;
+    }
+    .tech-badge span {
+      background: var(--cream);
+      padding: 8px 20px;
+      border-radius: 60px;
+      font-weight: 500;
+    }
+    .tech-image {
+      flex: 1;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.4s;
+    }
+    .tech-image:hover {
+      transform: scale(1.02);
+    }
+    .tech-image img {
+      width: 100%;
+      display: block;
+    }
+
+    /* CTA Section */
+    .cta-services {
+      background: linear-gradient(115deg, var(--deep), #3f5a4a);
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+    }
+    .cta-services h2 {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+    }
+    .btn-cta {
+      background: var(--blush);
+      color: #2C3E35;
+      padding: 16px 48px;
+      border-radius: 60px;
+      font-weight: 700;
+      display: inline-block;
+      text-decoration: none;
+      margin-top: 30px;
+      transition: var(--transition);
+    }
+    .btn-cta:hover {
+      background: #dca2a8;
+      transform: translateY(-4px);
+      color: white;
+    }
+
+    /* Footer */
+    footer {
+      background: #1f2a24;
+      color: #d0dbd0;
+      padding: 80px 0 40px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 50px;
+    }
+    .footer-grid h4 {
+      color: var(--blush);
+      margin-bottom: 20px;
+      font-size: 1.2rem;
+    }
+    .footer-grid a {
+      color: #cbdccb;
+      text-decoration: none;
+      display: inline-block;
+      margin: 6px 0;
+      transition: color 0.2s;
+    }
+    .footer-grid a:hover {
+      color: var(--blush);
+    }
+    .social-icons {
+      display: flex;
+      gap: 20px;
+      margin-top: 15px;
+    }
+    .social-icons a {
+      color: #d0dbd0;
+      font-size: 1.8rem;
+      transition: all 0.25s;
+    }
+    .social-icons a:hover {
+      color: var(--blush);
+      transform: translateY(-3px);
+    }
+    .copyright {
+      text-align: center;
+      margin-top: 70px;
+      padding-top: 25px;
+      border-top: 1px solid #3c5146;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 1000px) {
+      .tech-flex {
+        flex-direction: column;
+      }
+      .nav-links {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: block;
+      }
+      .services-hero h1 {
+        font-size: 3rem;
+      }
+      .service-detailed-card h3 {
+        font-size: 1.6rem;
+      }
+    }
+    @media (max-width: 680px) {
+      .container {
+        padding: 0 20px;
+      }
+      .services-hero {
+        padding: 150px 0 70px;
+      }
+      .section-title {
+        font-size: 2.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav id="navbar">
+  <div class="container nav-container">
+    <a href="index.html" class="logo">Dr. Arozia <span>Moazzam</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="aboutus.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="testimonials.html">Stories</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <a href="bookappointment.html" class="nav-btn">Book Appointment</a>
+    <button class="mobile-menu-btn" id="menuToggle"><i class="fas fa-bars"></i></button>
+  </div>
+  <!-- mobile dropdown -->
+  <div id="mobileMenu" style="display: none; background: #2C3E35; padding: 20px 28px; flex-direction: column; gap: 16px;">
+    <a href="index.html" style="color:white; text-decoration:none;">Home</a>
+    <a href="aboutus.html" style="color:white; text-decoration:none;">About</a>
+    <a href="services.html" style="color:white; text-decoration:none;">Services</a>
+    <a href="testimonials.html" style="color:white; text-decoration:none;">Stories</a>
+    <a href="contact.html" style="color:white; text-decoration:none;">Contact</a>
+  </div>
+</nav>
+
+<!-- Services Hero -->
+<section class="services-hero" id="services">
+  <div class="container">
+    <h1 class="fade-up">Comprehensive Fertility & Reproductive Services</h1>
+    <p class="fade-up">State-of-the-art treatments tailored to your unique journey — from diagnosis to advanced reproductive technologies, all with compassionate care.</p>
+  </div>
+</section>
+
+<!-- Main Detailed Services Grid -->
+<section class="services-main">
+  <div class="container">
+    <div class="section-intro fade-up">
+      <p>Led by Dr. Arozia Moazzam, our fertility centre at IMC Hospital offers a complete spectrum of evidence-based reproductive treatments. Each protocol is personalized to maximize success while prioritizing your emotional well-being.</p>
+    </div>
+    <div class="services-detailed-grid">
+      
+      <div class="service-detailed-card fade-up">
+        <div class="service-icon-large"><i class="fas fa-microscope"></i></div>
+        <h3>IVF & ICSI</h3>
+        <p>In Vitro Fertilization combined with Intracytoplasmic Sperm Injection for couples with complex infertility factors, including male factor and previous failed cycles.</p>
+        <ul class="service-features">
+          <li><i class="fas fa-check-circle"></i> High success rates with blastocyst culture</li>
+          <li><i class="fas fa-check-circle"></i> Time-lapse embryo monitoring</li>
+          <li><i class="fas fa-check-circle"></i> Individualized controlled ovarian stimulation</li>
+        </ul>
+      </div>
+
+      <div class="service-detailed-card fade-up">
+        <div class="service-icon-large"><i class="fas fa-male"></i></div>
+        <h3>Male Subfertility</h3>
+        <p>Specialized diagnostics and treatment for azoospermia, oligospermia, and unexplained male infertility using advanced andrology lab.</p>
+        <ul class="service-features">
+          <li><i class="fas fa-check-circle"></i> Sperm DNA fragmentation analysis</li>
+          <li><i class="fas fa-check-circle"></i> TESA / PESA / Micro-TESE</li>
+          <li><i class="fas fa-check-circle"></i> Genetic & hormonal evaluation</li>
+        </ul>
+      </div>
+
+      <div class="service-detailed-card fade-up">
+        <div class="service-icon-large"><i class="fas fa-shield-virus"></i></div>
+        <h3>Oncofertility</h3>
+        <p>Fertility preservation for cancer patients before chemotherapy, radiation, or surgery — offering hope beyond treatment.</p>
+        <ul class="service-features">
+          <li><i class="fas fa-check-circle"></i> Egg, embryo & sperm cryopreservation</li>
+          <li><i class="fas fa-check-circle"></i> Ovarian tissue freezing (investigational)</li>
+          <li><i class="fas fa-check-circle"></i> Coordinated care with oncologists</li>
+        </ul>
+      </div>
+
+      <div class="service-detailed-card fade-up">
+        <div class="service-icon-large"><i class="fas fa-snowflake"></i></div>
+        <h3>Cryopreservation</h3>
+        <p>Advanced freezing techniques for eggs, embryos, and sperm with high post-thaw survival rates — secure your future family building.</p>
+        <ul class="service-features">
+          <li><i class="fas fa-check-circle"></i> Vitrification (rapid freezing)</li>
+          <li><i class="fas fa-check-circle"></i> Long-term secure storage</li>
+          <li><i class="fas fa-check-circle"></i> Social/elective egg freezing</li>
+        </ul>
+      </div>
+
+      <div class="service-detailed-card fade-up">
+        <div class="service-icon-large"><i class="fas fa-dna"></i></div>
+        <h3>PGT & Genetic Testing</h3>
+        <p>Preimplantation Genetic Testing for aneuploidies (PGT-A) and monogenic disorders (PGT-M) to increase healthy pregnancy rates.</p>
+        <ul class="service-features">
+          <li><i class="fas fa-check-circle"></i> Reduced miscarriage risk</li>
+          <li><i class="fas fa-check-circle"></i> Family balancing where permitted</li>
+          <li><i class="fas fa-check-circle"></i> Genetic counseling included</li>
+        </ul>
+      </div>
+
+      <div class="service-detailed-card fade-up">
+        <div class="service-icon-large"><i class="fas fa-heartbeat"></i></div>
+        <h3>IUI & Ovulation Induction</h3>
+        <p>Minimally invasive fertility treatments for mild male factor, PCOS, or unexplained infertility — a gentle first step.</p>
+        <ul class="service-features">
+          <li><i class="fas fa-check-circle"></i> Timed intercourse / IUI cycles</li>
+          <li><i class="fas fa-check-circle"></i> Letrozole / gonadotropin protocols</li>
+          <li><i class="fas fa-check-circle"></i> Follicular monitoring & trigger</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Specialized Sub-Services -->
+<section class="specialized-section">
+  <div class="container">
+    <h2 class="section-title fade-up">Advanced Sub-Specialties</h2>
+    <div class="special-grid">
+      <div class="special-card fade-up"><i class="fas fa-female"></i><h4>Recurrent Implantation Failure</h4><p>Customized endometrial receptivity analysis and immune protocols.</p></div>
+      <div class="special-card fade-up"><i class="fas fa-chart-line"></i><h4>PCOS Management</h4><p>Ovulation induction, metabolic support, and lifestyle integration.</p></div>
+      <div class="special-card fade-up"><i class="fas fa-baby-carriage"></i><h4>Donor & Surrogacy Programs</h4><p>Ethical donor egg/sperm and gestational surrogacy coordination.</p></div>
+      <div class="special-card fade-up"><i class="fas fa-prescription-bottle"></i><h4>Fertility Counseling</h4><p>Psychological support and third-party reproduction guidance.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Technology & Lab Section -->
+<section class="tech-section">
+  <div class="container tech-flex">
+    <div class="tech-content fade-up">
+      <h3>Cutting-Edge Embryology Lab</h3>
+      <p>Our IVF laboratory is equipped with the latest technology including time-lapse incubators, ICSI工作站, and rigorous air filtration systems. Dr. Arozia directly oversees all embryology protocols, ensuring international standards for embryo culture and cryopreservation.</p>
+      <div class="tech-badge">
+        <span>✓ EmbryoScope+</span>
+        <span>✓ Laser Assisted Hatching</span>
+        <span>✓ AI Sperm Selection</span>
+      </div>
+    </div>
+    <div class="tech-image fade-up">
+      <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&q=80&w=800" alt="Advanced IVF Laboratory">
+    </div>
+  </div>
+</section>
+
+<!-- Comprehensive Process Note -->
+<section style="background: var(--cream); padding: 70px 0;">
+  <div class="container" style="text-align: center;">
+    <div class="fade-up" style="max-width: 800px; margin: 0 auto;">
+      <i class="fas fa-hand-holding-heart" style="font-size: 3rem; color: var(--blush); margin-bottom: 20px; display: inline-block;"></i>
+      <h3 style="font-size: 2rem; margin-bottom: 20px;">Your journey, our commitment</h3>
+      <p>From the first consultation to post-treatment care, Dr. Arozia Moazzam and her team provide a seamless, supportive experience. Every service is backed by transparent communication and a personalized roadmap.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-services" id="book">
+  <div class="container">
+    <h2 class="fade-up">Ready to explore your options?</h2>
+    <p class="fade-up" style="font-size: 1.2rem; max-width: 680px; margin: 20px auto;">Schedule a consultation with Dr. Arozia Moazzam to discuss which service aligns with your unique needs.</p>
+    <a href="#" class="btn-cta fade-up">Request an Appointment →</a>
+  </div>
+</section>
+
+<!-- Footer with Social Icons -->
+<footer id="contact">
+  <div class="container footer-grid">
+    <div><h4>Dr. Arozia Moazzam</h4><p>Reproductive Endocrinologist & Infertility Specialist</p><p>MBBS, Ph.D, MCE (Clinical Embryology)</p></div>
+    <div><h4>Quick Links</h4><a href="aboutus.html">About Dr. Arozia</a><br><a href="services.html">Our Services</a><br><a href="testimonials.html">Patient Stories</a></div>
+    <div><h4>Contact Information</h4><p>📍 Integrated Medical Care (IMC) Hospital, DHA, Lahore</p><p>📞 <a href="tel:03171777509" style="color:var(--blush);">0317-1777509</a></p><p>⏰ Mon – Sat: 10:00 AM – 2:00 PM</p></div>
+    <div><h4>Connect With Us</h4>
+      <div class="social-icons">
+        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Dr. Arozia Moazzam — All Rights Reserved | Reproductive Medicine Specialist Lahore</div>
+</footer>
+
+<script>
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (window.scrollY > 50) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  });
+
+  // Mobile menu toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuToggle?.addEventListener('click', () => {
+    if (mobileMenu.style.display === 'none' || !mobileMenu.style.display) mobileMenu.style.display = 'flex';
+    else mobileMenu.style.display = 'none';
+  });
+  document.querySelectorAll('#mobileMenu a').forEach(link => {
+    link.addEventListener('click', () => mobileMenu.style.display = 'none');
+  });
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if (targetId !== "#" && targetId !== "") {
+        const targetEl = document.querySelector(targetId);
+        if (targetEl) { e.preventDefault(); targetEl.scrollIntoView({ behavior: 'smooth' }); }
+      }
+    });
+  });
+
+  // Scroll reveal observer
+  const fadeElements = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('revealed'); });
+  }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+  fadeElements.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

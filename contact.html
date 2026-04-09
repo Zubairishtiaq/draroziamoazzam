@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Contact Us | Dr. Arozia Moazzam - Fertility Clinic Lahore</title>
+  <meta name="description" content="Contact Dr. Arozia Moazzam's clinic at IMC Hospital Lahore. Book appointments, get directions, WhatsApp, or call us for fertility consultation." />
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&amp;family=Inter:opsz,wght@14..32,300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #FAF7F2; color: #2C3E35; line-height: 1.7; overflow-x: hidden; }
+    h1, h2, h3, .logo { font-family: 'Playfair Display', serif; font-weight: 700; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 28px; }
+    
+    :root {
+      --blush: #E8B4BC;
+      --deep: #2C3E35;
+      --accent: #6B8E6B;
+      --cream: #F9F5F0;
+      --white: #FFFFFF;
+      --shadow-sm: 0 15px 40px rgba(0,0,0,0.05);
+      --shadow-md: 0 25px 50px -12px rgba(44,62,53,0.15);
+      --transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+    
+    .fade-up { opacity: 0; transform: translateY(45px); transition: opacity 0.85s ease, transform 0.85s ease; }
+    .fade-up.revealed { opacity: 1; transform: translateY(0); }
+    
+    /* Navbar */
+    nav {
+      position: fixed; width: 100%; background: rgba(44,62,53,0.95); backdrop-filter: blur(18px);
+      z-index: 1000; transition: all 0.3s ease; padding: 18px 0;
+    }
+    nav.scrolled { background: rgba(44,62,53,0.98); padding: 12px 0; box-shadow: 0 8px 28px rgba(0,0,0,0.1); }
+    .nav-container { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 2rem; color: white; text-decoration: none; font-weight: 800; }
+    .logo span { color: var(--blush); }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a { color: white; text-decoration: none; font-weight: 500; transition: color 0.25s; }
+    .nav-links a:hover { color: var(--blush); }
+    .nav-btn { background: var(--blush); color: #2C3E35; padding: 12px 32px; border-radius: 50px; font-weight: 700; text-decoration: none; transition: var(--transition); }
+    .nav-btn:hover { background: #d69fa5; transform: translateY(-3px); color: white; }
+    .mobile-menu-btn { display: none; font-size: 1.8rem; color: white; background: none; border: none; cursor: pointer; }
+    
+    /* Hero Section */
+    .contact-hero { background: linear-gradient(135deg, #2C3E35 0%, #527a5a 100%); color: white; padding: 180px 0 100px; text-align: center; }
+    .contact-hero h1 { font-size: 4rem; margin-bottom: 20px; }
+    .contact-hero p { font-size: 1.2rem; max-width: 680px; margin: 0 auto; }
+    
+    /* Contact Grid */
+    .contact-grid-section { padding: 100px 0; background: white; }
+    .contact-wrapper { display: flex; gap: 60px; flex-wrap: wrap; }
+    .contact-info { flex: 1; background: var(--cream); border-radius: 48px; padding: 50px 40px; transition: var(--transition); }
+    .contact-info:hover { transform: translateY(-8px); box-shadow: var(--shadow-md); }
+    .info-item { display: flex; align-items: center; gap: 20px; margin-bottom: 40px; }
+    .info-icon { width: 60px; height: 60px; background: white; border-radius: 30px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; color: var(--accent); transition: 0.2s; }
+    .info-item:hover .info-icon { background: var(--blush); color: white; transform: scale(1.05); }
+    .contact-form { flex: 1; background: white; border-radius: 48px; padding: 50px 40px; box-shadow: var(--shadow-sm); transition: var(--transition); border: 1px solid #e2d9cf; }
+    .contact-form:hover { box-shadow: var(--shadow-md); }
+    .form-group { margin-bottom: 25px; }
+    input, textarea { width: 100%; padding: 16px 22px; border: 1px solid #ddd6cc; border-radius: 60px; font-family: inherit; background: #fefcf9; transition: 0.2s; }
+    textarea { border-radius: 32px; resize: vertical; }
+    input:focus, textarea:focus { outline: none; border-color: var(--blush); box-shadow: 0 0 0 3px rgba(232,180,188,0.2); }
+    .submit-btn { background: var(--accent); color: white; border: none; padding: 16px 40px; border-radius: 60px; font-weight: 700; cursor: pointer; transition: var(--transition); width: 100%; }
+    .submit-btn:hover { background: #4f6e4f; transform: translateY(-3px); }
+    
+    /* Map Section */
+    .map-section { padding: 60px 0 100px; background: var(--light-bg); }
+    .map-card { border-radius: 48px; overflow: hidden; box-shadow: var(--shadow-md); transition: 0.3s; }
+    .map-card:hover { transform: scale(1.01); }
+    .map-card iframe { width: 100%; height: 380px; border: none; }
+    
+    /* CTA */
+    .cta-contact { background: linear-gradient(115deg, var(--deep), #3f5a4a); color: white; text-align: center; padding: 90px 20px; }
+    .btn-cta { background: var(--blush); color: #2C3E35; padding: 16px 48px; border-radius: 60px; font-weight: 700; display: inline-block; text-decoration: none; margin-top: 30px; transition: var(--transition); }
+    .btn-cta:hover { background: #dca2a8; transform: translateY(-4px); color: white; }
+    
+    /* Footer - Consistent with Main Design */
+    footer {
+      background: #1f2a24;
+      color: #d0dbd0;
+      padding: 80px 0 40px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 50px;
+    }
+    .footer-grid h4 {
+      color: var(--blush);
+      margin-bottom: 20px;
+      font-size: 1.2rem;
+    }
+    .footer-grid a {
+      color: #cbdccb;
+      text-decoration: none;
+      display: inline-block;
+      margin: 6px 0;
+      transition: color 0.2s;
+    }
+    .footer-grid a:hover {
+      color: var(--blush);
+    }
+    .social-icons {
+      display: flex;
+      gap: 20px;
+      margin-top: 15px;
+    }
+    .social-icons a {
+      color: #d0dbd0;
+      font-size: 1.8rem;
+      transition: all 0.25s;
+    }
+    .social-icons a:hover {
+      color: var(--blush);
+      transform: translateY(-3px);
+    }
+    .copyright {
+      text-align: center;
+      margin-top: 70px;
+      padding-top: 25px;
+      border-top: 1px solid #3c5146;
+      font-size: 0.85rem;
+    }
+    
+    @media (max-width: 1000px) { 
+      .nav-links { display: none; } 
+      .mobile-menu-btn { display: block; } 
+      .contact-hero h1 { font-size: 3rem; } 
+      .contact-wrapper { flex-direction: column; } 
+    }
+    @media (max-width: 680px) { 
+      .container { padding: 0 20px; } 
+      .contact-info, .contact-form { padding: 35px 25px; } 
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav id="navbar">
+  <div class="container nav-container">
+    <a href="index.html" class="logo">Dr. Arozia <span>Moazzam</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="aboutus.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="testimonials.html">Stories</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <a href="bookappointment.html" class="nav-btn">Book Appointment</a>
+    <button class="mobile-menu-btn" id="menuToggle"><i class="fas fa-bars"></i></button>
+  </div>
+  <!-- mobile dropdown -->
+  <div id="mobileMenu" style="display: none; background: #2C3E35; padding: 20px 28px; flex-direction: column; gap: 16px;">
+    <a href="index.html" style="color:white; text-decoration:none;">Home</a>
+    <a href="aboutus.html" style="color:white; text-decoration:none;">About</a>
+    <a href="services.html" style="color:white; text-decoration:none;">Services</a>
+    <a href="testimonials.html" style="color:white; text-decoration:none;">Stories</a>
+    <a href="contact.html" style="color:white; text-decoration:none;">Contact</a>
+  </div>
+</nav>
+
+<section class="contact-hero" id="contact">
+  <div class="container">
+    <h1 class="fade-up">Let's Connect</h1>
+    <p class="fade-up">Reach out for appointments, inquiries, or fertility guidance — our team is here to support you.</p>
+  </div>
+</section>
+
+<section class="contact-grid-section">
+  <div class="container contact-wrapper">
+    <div class="contact-info fade-up">
+      <h2 style="margin-bottom: 35px;">Get in Touch</h2>
+      <div class="info-item"><div class="info-icon"><i class="fas fa-map-marker-alt"></i></div><div><h3>Visit Us</h3><p>Integrated Medical Care (IMC) Hospital, DHA Phase 6, Lahore</p></div></div>
+      <div class="info-item"><div class="info-icon"><i class="fas fa-phone-alt"></i></div><div><h3>Call / WhatsApp</h3><p><a href="tel:03171777509" style="color:var(--deep); text-decoration:none;">0317-1777509</a></p></div></div>
+      <div class="info-item"><div class="info-icon"><i class="fas fa-envelope"></i></div><div><h3>Email</h3><p>info@draroziafertility.com</p></div></div>
+      <div class="info-item"><div class="info-icon"><i class="fas fa-clock"></i></div><div><h3>Clinic Hours</h3><p>Monday – Saturday: 10:00 AM – 2:00 PM<br>Evening by prior appointment</p></div></div>
+      <div class="social-icons" style="margin-top: 30px; justify-content: flex-start;">
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+      </div>
+    </div>
+    <div class="contact-form fade-up">
+      <h2 style="margin-bottom: 30px;">Send a Message</h2>
+      <form id="contactForm">
+        <div class="form-group"><input type="text" placeholder="Full Name" required></div>
+        <div class="form-group"><input type="email" placeholder="Email Address" required></div>
+        <div class="form-group"><input type="tel" placeholder="Phone Number"></div>
+        <div class="form-group"><textarea rows="4" placeholder="Your message or query..."></textarea></div>
+        <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Send Inquiry</button>
+        <p style="font-size:0.8rem; margin-top: 20px; text-align:center;">We'll respond within 24 hours.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="map-section">
+  <div class="container">
+    <div class="map-card fade-up">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d217610.2077284762!2d74.20072283125001!3d31.482882699999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391903eb4e1ae28d%3A0x5e3a1b9e4f8a2c7b!2sDHA%20Phase%206%2C%20Lahore!5e0!3m2!1sen!2s!4v1710000000000!5m2!1sen!2s" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="cta-contact" id="book">
+  <div class="container">
+    <h2 class="fade-up">Ready to start your journey?</h2>
+    <p class="fade-up" style="font-size:1.2rem;">Book a consultation directly with Dr. Arozia Moazzam.</p>
+    <a href="#" class="btn-cta fade-up">Book Appointment →</a>
+  </div>
+</section>
+
+<!-- Footer - Consistent with Main Design -->
+<!-- Footer with Social Icons -->
+<footer id="contact">
+  <div class="container footer-grid">
+    <div><h4>Dr. Arozia Moazzam</h4><p>Reproductive Endocrinologist & Infertility Specialist</p><p>MBBS, Ph.D, MCE (Clinical Embryology)</p></div>
+    <div><h4>Quick Links</h4><a href="aboutus.html">About Dr. Arozia</a><br><a href="services.html">Our Services</a><br><a href="testimonials.html">Patient Stories</a></div>
+    <div><h4>Contact Information</h4><p>📍 Integrated Medical Care (IMC) Hospital, DHA, Lahore</p><p>📞 <a href="tel:03171777509" style="color:var(--blush);">0317-1777509</a></p><p>⏰ Mon – Sat: 10:00 AM – 2:00 PM</p></div>
+    <div><h4>Connect With Us</h4>
+      <div class="social-icons">
+        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Dr. Arozia Moazzam — All Rights Reserved | Reproductive Medicine Specialist Lahore</div>
+</footer>
+
+<script>
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (window.scrollY > 50) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  });
+  
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuToggle?.addEventListener('click', () => {
+    if (mobileMenu.style.display === 'none' || !mobileMenu.style.display) mobileMenu.style.display = 'flex';
+    else mobileMenu.style.display = 'none';
+  });
+  
+  document.querySelectorAll('#mobileMenu a').forEach(link => {
+    link.addEventListener('click', () => mobileMenu.style.display = 'none');
+  });
+  
+  const fadeElements = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('revealed'); });
+  }, { threshold: 0.15 });
+  fadeElements.forEach(el => observer.observe(el));
+  
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if (targetId !== "#" && targetId !== "") {
+        const targetEl = document.querySelector(targetId);
+        if (targetEl) { e.preventDefault(); targetEl.scrollIntoView({ behavior: 'smooth' }); }
+      }
+    });
+  });
+  
+  document.getElementById('contactForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('Thank you! Dr. Arozia\'s team will reach out shortly.');
+    e.target.reset();
+  });
+</script>
+</body>
+</html>
